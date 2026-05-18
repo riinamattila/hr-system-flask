@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Asiakasyrityksen tiedot{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Asiakasyrityksen tiedot</h1>
+    <p>Tarkastele asiakasyrityksen perustietoja ja yhteystietoja.</p>
+</div>
+
+<div class="details-actions">
+    <a href="/client-companies" class="button-secondary">
+        Takaisin asiakasyrityksiin
+    </a>
+
+    <a href="/client-companies/{{ company.id }}/edit" class="button-primary">
+        Muokkaa asiakasyritystä
+    </a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-profile">
+
+        <div class="details-avatar">
+            {{ company.name[0] }}
+        </div>
+
+        <h2>{{ company.name }}</h2>
+
+        <p>
+            {{ company.city or 'Asiakasyritys' }}
+        </p>
+
+    </div>
+
+    <div class="details-info">
+
+        <div class="info-grid">
+
+            <div class="info-row">
+                <span>Yrityksen nimi</span>
+                <strong>{{ company.name }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Y-tunnus</span>
+                <strong>{{ company.business_id or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Yhteyshenkilö</span>
+                <strong>{{ company.contact_person or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Sähköposti</span>
+                <strong>{{ company.email or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Puhelin</span>
+                <strong>{{ company.phone or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Osoite</span>
+                <strong>{{ company.address or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Postinumero</span>
+                <strong>{{ company.postal_code or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Kaupunki</span>
+                <strong>{{ company.city or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Työntekijöitä</span>
+                <strong>{{ company.employees|length }}</strong>
+            </div>
+
+        </div>
+
+        <div class="danger-actions">
+
+            <form method="POST"
+                  action="/client-companies/{{ company.id }}/delete"
+                  onsubmit="return confirm('Haluatko varmasti poistaa tämän asiakasyrityksen?')">
+
+                <button type="submit" class="button-danger">
+                    Poista asiakasyritys
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

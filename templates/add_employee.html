@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Lisää työntekijä{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Lisää työntekijä</h1>
+    <p>Lisää uusi työntekijä järjestelmään.</p>
+</div>
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Etunimi</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Sukunimi</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Henkilötunnus</label>
+                <input type="text" name="personal_id">
+            </div>
+
+            <div class="form-group">
+                <label>Veronumero</label>
+                <input type="text" name="tax_number">
+            </div>
+
+            <div class="form-group">
+                <label>Osoite</label>
+                <input type="text" name="address">
+            </div>
+
+            <div class="form-group">
+                <label>Postinumero</label>
+                <input type="text" name="postal_code">
+            </div>
+
+            <div class="form-group">
+                <label>Kaupunki</label>
+                <input type="text" name="city">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+
+                <select name="status">
+                    <option value="Aktiivinen">Aktiivinen</option>
+                    <option value="Lomalla">Lomalla</option>
+                    <option value="Lopettanut">Lopettanut</option>
+                    <option value="Ei aktiivinen">Ei aktiivinen</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Työnantaja</label>
+
+                <select name="employer_id">
+                    <option value="">Ei valittu</option>
+
+                    {% for employer in employers %}
+                        <option value="{{ employer.id }}">
+                            {{ employer.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Asiakasyritys</label>
+
+                <select name="client_company_id">
+                    <option value="">Ei valittu</option>
+
+                    {% for company in client_companies %}
+                        <option value="{{ company.id }}">
+                            {{ company.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Aloituspäivä</label>
+                <input type="date" name="start_date">
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button-primary">
+                Tallenna
+            </button>
+
+            <a href="/employees" class="button-secondary">
+                Peruuta
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

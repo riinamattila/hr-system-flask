@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Työnantajat{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Työnantajat</h1>
+    <p>Selaa ja hallitse järjestelmän työnantajayrityksiä.</p>
+</div>
+
+<div class="page-actions">
+    <a href="/employers/add" class="button-primary">+ Lisää työnantaja</a>
+</div>
+
+<div class="company-list">
+
+    {% if employers %}
+        {% for employer in employers %}
+            <div class="company-card">
+
+                <div class="company-avatar">
+                    {{ employer.name[0] }}
+                </div>
+
+                <div class="company-info">
+                    <h2>
+                        <a href="/employers/{{ employer.id }}" class="employee-name-link">
+                            {{ employer.name }}
+                        </a>
+                    </h2>
+
+                    <p>
+                        <strong>Y-tunnus:</strong>
+                        {{ employer.business_id or '-' }}
+                    </p>
+
+                    <p>
+                        <strong>Sähköposti:</strong>
+                        {{ employer.email or '-' }}
+                    </p>
+
+                    <p>
+                        <strong>Puhelin:</strong>
+                        {{ employer.phone or '-' }}
+                    </p>
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="list-card">
+            <p>Ei työnantajia.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

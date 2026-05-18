@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kirjaudu sisään</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+
+    <div class="login-card">
+
+        <div class="brand login-brand">
+            <div class="brand-logo">HR</div>
+            <div>
+                <h2>Pulse HR</h2>
+                <p>Kirjautuminen</p>
+            </div>
+        </div>
+
+        <h1>Kirjaudu sisään</h1>
+        <p class="login-text">Syötä käyttäjätunnus ja salasana jatkaaksesi.</p>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Käyttäjätunnus</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Salasana</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit" class="button-primary login-button">
+                Kirjaudu
+            </button>
+
+        </form>
+
+        <div class="login-hint">
+            <p><strong>Testitunnus:</strong> test_admin</p>
+            <p><strong>Salasana:</strong> test123</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Lisää työnantaja{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Lisää työnantaja</h1>
+    <p>Lisää uusi työnantajayritys järjestelmään.</p>
+</div>
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Yrityksen nimi</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Y-tunnus</label>
+                <input type="text" name="business_id">
+            </div>
+
+            <div class="form-group">
+                <label>Yhteyshenkilö</label>
+                <input type="text" name="contact_person">
+            </div>
+
+            <div class="form-group">
+                <label>Sähköposti</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label>Puhelin</label>
+                <input type="text" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label>Työnantajatyyppi</label>
+
+                <select name="employer_type">
+                    <option value="">Valitse</option>
+
+                    <option value="Suora työnantaja">
+                        Suora työnantaja
+                    </option>
+
+                    <option value="Henkilöstövuokraus">
+                        Henkilöstövuokraus
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button-primary">
+                Tallenna
+            </button>
+
+            <a href="/employers" class="button-secondary">
+                Peruuta
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

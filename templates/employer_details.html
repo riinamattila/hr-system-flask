@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Työnantajan tiedot{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Työnantajan tiedot</h1>
+    <p>Tarkastele työnantajayrityksen perustietoja ja yhteystietoja.</p>
+</div>
+
+<div class="details-actions">
+    <a href="/employers" class="button-secondary">
+        Takaisin työnantajiin
+    </a>
+
+    <a href="/employers/{{ employer.id }}/edit" class="button-primary">
+        Muokkaa työnantajaa
+    </a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-profile">
+
+        <div class="details-avatar">
+            {{ employer.name[0] }}
+        </div>
+
+        <h2>{{ employer.name }}</h2>
+
+        <p>
+            {{ employer.employer_type or 'Työnantaja' }}
+        </p>
+
+    </div>
+
+    <div class="details-info">
+
+        <div class="info-grid">
+
+            <div class="info-row">
+                <span>Yrityksen nimi</span>
+                <strong>{{ employer.name }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Y-tunnus</span>
+                <strong>{{ employer.business_id or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Yhteyshenkilö</span>
+                <strong>{{ employer.contact_person or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Sähköposti</span>
+                <strong>{{ employer.email or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Puhelin</span>
+                <strong>{{ employer.phone or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Työnantajatyyppi</span>
+                <strong>{{ employer.employer_type or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Työntekijöitä</span>
+                <strong>{{ employer.employees|length }}</strong>
+            </div>
+
+        </div>
+
+        <div class="danger-actions">
+
+            <form method="POST"
+                  action="/employers/{{ employer.id }}/delete"
+                  onsubmit="return confirm('Haluatko varmasti poistaa tämän työnantajan?')">
+
+                <button type="submit" class="button-danger">
+                    Poista työnantaja
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

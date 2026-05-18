@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Muokkaa työntekijää{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Muokkaa työntekijää</h1>
+    <p>Päivitä työntekijän perustietoja, työsuhdetietoja ja arviointia.</p>
+</div>
+
+<div class="form-card">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Etunimi</label>
+                <input type="text" name="first_name" value="{{ employee.first_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Sukunimi</label>
+                <input type="text" name="last_name" value="{{ employee.last_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Henkilötunnus</label>
+                <input type="text" name="personal_id" value="{{ employee.personal_id or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Veronumero</label>
+                <input type="text" name="tax_number" value="{{ employee.tax_number or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Osoite</label>
+                <input type="text" name="address" value="{{ employee.address or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Postinumero</label>
+                <input type="text" name="postal_code" value="{{ employee.postal_code or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Kaupunki</label>
+                <input type="text" name="city" value="{{ employee.city or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status">
+
+                    <option value="Aktiivinen"
+                        {% if employee.status == "Aktiivinen" %}selected{% endif %}>
+                        Aktiivinen
+                    </option>
+
+                    <option value="Lomalla"
+                        {% if employee.status == "Lomalla" %}selected{% endif %}>
+                        Lomalla
+                    </option>
+
+                    <option value="Lopettanut"
+                        {% if employee.status == "Lopettanut" %}selected{% endif %}>
+                        Lopettanut
+                    </option>
+
+                    <option value="Ei aktiivinen"
+                        {% if employee.status == "Ei aktiivinen" %}selected{% endif %}>
+                        Ei aktiivinen
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Työnantaja</label>
+                <select name="employer_id">
+                    <option value="">Ei valittu</option>
+                    {% for employer in employers %}
+                        <option value="{{ employer.id }}"
+                            {% if employee.employer_id == employer.id %}selected{% endif %}
+                        >
+                            {{ employer.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Asiakasyritys</label>
+                <select name="client_company_id">
+                    <option value="">Ei valittu</option>
+                    {% for company in client_companies %}
+                        <option value="{{ company.id }}"
+                            {% if employee.client_company_id == company.id %}selected{% endif %}
+                        >
+                            {{ company.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Aloituspäivä</label>
+                <input type="date" name="start_date" value="{{ employee.start_date or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Päättymispäivä</label>
+                <input type="date" name="end_date" value="{{ employee.end_date or '' }}">
+            </div>
+
+        </div>
+
+        <div class="form-group full-width">
+            <label>Arviointi / lisätiedot</label>
+            <textarea name="evaluation" rows="5">{{ employee.evaluation or '' }}</textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Lisää dokumentti</label>
+            <input type="file" name="document">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button-primary">Tallenna muutokset</button>
+            <a href="/employees/{{ employee.id }}" class="button-secondary">Peruuta</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

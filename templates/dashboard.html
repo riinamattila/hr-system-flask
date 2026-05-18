@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="hero-section">
+
+    <div>
+        <span class="hero-badge">HR-järjestelmä</span>
+
+        <h1>
+            Tervetuloa takaisin,
+            {% if session.get("role") == "admin" %}
+                Admin
+            {% elif session.get("role") == "test_admin" %}
+                Test Admin
+            {% else %}
+                Käyttäjä
+            {% endif %}
+        </h1>
+
+        <p>
+            Hallitse työntekijöitä, työnantajia ja asiakasyrityksiä
+            yhdestä paikasta.
+        </p>
+    </div>
+
+</div>
+
+<div class="card-grid">
+    <div class="card">
+        <div class="stat-label">Työntekijät</div>
+        <div class="stat-number">{{ employee_count }}</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">Aktiiviset</div>
+        <div class="stat-number">{{ active_employee_count }}</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">Työnantajat</div>
+        <div class="stat-number">{{ employer_count }}</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">Asiakasyritykset</div>
+        <div class="stat-number">{{ client_company_count }}</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+        <h2>Työntekijöiden status</h2>
+        <p>Työntekijöiden jakautuminen statuksen mukaan</p>
+        <canvas id="statusChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Työntekijät työnantajittain</h2>
+        <p>Työntekijämäärä työnantajan mukaan</p>
+        <canvas id="employerChart"></canvas>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+        <h2>Työntekijät asiakasyrityksittäin</h2>
+        <p>Työntekijämäärä asiakasyrityksen mukaan</p>
+        <canvas id="clientChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Uusimmat työntekijät</h2>
+
+        {% if newest_employees %}
+            <div class="mini-list">
+                {% for employee in newest_employees %}
+                    <div class="mini-list-item">
+                        <div class="mini-avatar">
+                            {{ employee.first_name[0] }}{{ employee.last_name[0] }}
+                        </div>
+
+                        <div>
+                            <strong>{{ employee.first_name }} {{ employee.last_name }}</strong>
+                            <p>{{ employee.start_date or 'Ei aloituspäivää' }}</p>
+                        </div>
+
+                        {% if employee.status == "Aktiivinen" %}
+
+                            <span class="badge badge-green">
+                                {{ employee.status }}
+                            </span>
+
+                        {% elif employee.status == "Lomalla" %}
+
+                            <span class="badge badge-yellow">
+                                {{ employee.status }}
+                            </span>
+
+                        {% elif employee.status == "Lopettanut" %}
+
+                            <span class="badge badge-red">
+                                {{ employee.status }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge badge-gray">
+                                {{ employee.status }}
+                            </span>
+
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Ei työntekijöitä.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const activeEmployees = {{ active_employee_count }};
+    const onLeaveEmployees = {{ on_leave_employee_count }};
+    const endedEmployees = {{ ended_employee_count }};
+    const inactiveEmployees = {{ inactive_employee_count }};
+
+    const employerLabels = [
+        {% for employer in employers %}
+            "{{ employer.name }}",
+        {% endfor %}
+    ];
+
+    const employerData = [
+        {% for employer in employers %}
+            {{ employer.employees|length }},
+        {% endfor %}
+    ];
+
+    const clientLabels = [
+        {% for company in client_companies %}
+            "{{ company.name }}",
+        {% endfor %}
+    ];
+
+    const clientData = [
+        {% for company in client_companies %}
+            {{ company.employees|length }},
+        {% endfor %}
+    ];
+
+    new Chart(document.getElementById("statusChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Aktiiviset", "Lomalla", "Lopettaneet", "Ei aktiiviset"],
+            datasets: [{
+                data: [activeEmployees, onLeaveEmployees, endedEmployees, inactiveEmployees],
+                backgroundColor: ["#ACEDFF", "#1ABBD9", "#008399", "#003640"],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("employerChart"), {
+        type: "bar",
+        data: {
+            labels: employerLabels,
+            datasets: [{
+                label: "Työntekijät",
+                data: employerData,
+                backgroundColor: "#b89bff",
+                borderRadius: 5
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("clientChart"), {
+        type: "bar",
+        data: {
+            labels: clientLabels,
+            datasets: [{
+                label: "Työntekijät",
+                data: clientData,
+                backgroundColor: "#b89bff",
+                borderRadius: 5
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

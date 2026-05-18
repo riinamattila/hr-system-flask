@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}HR-järjestelmä{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <a href="/" class="brand">
+                <div class="brand-logo">HR</div>
+                <div>
+                    <h2>HR-järjestelmä</h2>
+
+                    <p>
+                        {% if session.get("role") == "admin" %}
+                            Admin
+                        {% elif session.get("role") == "test_admin" %}
+                            Test Admin
+                        {% else %}
+                            Käyttäjä
+                        {% endif %}
+                    </p>
+                </div>
+            </a>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/employees">Työntekijät</a>
+            <a href="/employers">Työnantajat</a>
+            <a href="/client-companies">Asiakasyritykset</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout-link">
+                Kirjaudu ulos
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

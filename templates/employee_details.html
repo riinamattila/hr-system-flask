@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Työntekijän tiedot{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Työntekijän tiedot</h1>
+    <p>Tarkastele työntekijän perustietoja ja työsuhdetietoja.</p>
+</div>
+
+<div class="details-actions">
+    <a href="/employees" class="button-secondary">Takaisin työntekijöihin</a>
+    <a href="/employees/{{ employee.id }}/edit" class="button-primary">Muokkaa työntekijää</a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-profile">
+        <div class="details-avatar">
+            {{ employee.first_name[0] }}{{ employee.last_name[0] }}
+        </div>
+
+        <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+
+        <p>
+            {{ employee.city or 'Ei sijaintitietoa' }}
+        </p>
+
+        {% if employee.status == "Aktiivinen" %}
+            <span class="badge badge-green">{{ employee.status }}</span>
+
+        {% elif employee.status == "Lomalla" %}
+            <span class="badge badge-yellow">{{ employee.status }}</span>
+
+        {% elif employee.status == "Lopettanut" %}
+            <span class="badge badge-red">{{ employee.status }}</span>
+
+        {% else %}
+            <span class="badge badge-gray">{{ employee.status }}</span>
+        {% endif %}
+    </div>
+
+    <div class="details-info">
+
+        <div class="info-grid">
+
+            <div class="info-row">
+                <span>Etunimi</span>
+                <strong>{{ employee.first_name }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Sukunimi</span>
+                <strong>{{ employee.last_name }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Osoite</span>
+                <strong>{{ employee.address or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Postinumero</span>
+                <strong>{{ employee.postal_code or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Kaupunki</span>
+                <strong>{{ employee.city or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>HETU</span>
+                <strong>{{ employee.personal_id or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Veronumero</span>
+                <strong>{{ employee.tax_number or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Työnantaja</span>
+                <strong>
+                    {% if employee.employer %}
+                        {{ employee.employer.name }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="info-row">
+                <span>Asiakasyritys</span>
+                <strong>
+                    {% if employee.client_company %}
+                        {{ employee.client_company.name }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="info-row">
+                <span>Aloituspäivä</span>
+                <strong>{{ employee.start_date or '-' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Lopetuspäivä</span>
+                <strong>{{ employee.end_date or '-' }}</strong>
+            </div>
+
+        </div>
+
+        <div class="evaluation-box">
+            <span>Arviointi / lisätiedot</span>
+            <p>{{ employee.evaluation or '-' }}</p>
+        </div>
+
+        <div class="evaluation-box">
+            <span>Dokumentit</span>
+
+            {% if employee.documents %}
+                <ul class="document-list">
+                    {% for document in employee.documents %}
+                        <li>
+                            <a href="/uploads/{{ document.filename }}" target="_blank">
+                                {{ document.original_filename }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Ei dokumentteja.</p>
+            {% endif %}
+        </div>
+
+        <div class="danger-actions">
+            <form method="POST"
+            action="/employees/{{ employee.id }}/delete"
+            onsubmit="return confirm('Haluatko varmasti poistaa tämän työntekijän?')">
+            <button type="submit" class="button-danger">
+                Poista työntekijä
+            </button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Asiakasyritykset{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Asiakasyritykset</h1>
+    <p>Selaa ja hallitse järjestelmän asiakasyrityksiä.</p>
+</div>
+
+<div class="page-actions">
+    <a href="/client-companies/add" class="button-primary">
+        + Lisää asiakasyritys
+    </a>
+</div>
+
+<div class="company-list">
+
+    {% if client_companies %}
+        {% for company in client_companies %}
+            <div class="company-card">
+
+                <div class="company-avatar">
+                    {{ company.name[0] }}
+                </div>
+
+                <div class="company-info">
+
+                    <h2>
+                        <a href="/client-companies/{{ company.id }}"
+                           class="employee-name-link">
+                            {{ company.name }}
+                        </a>
+                    </h2>
+
+                    <p>
+                        <strong>Y-tunnus:</strong>
+                        {{ company.business_id or '-' }}
+                    </p>
+
+                    <p>
+                        <strong>Sähköposti:</strong>
+                        {{ company.email or '-' }}
+                    </p>
+
+                    <p>
+                        <strong>Puhelin:</strong>
+                        {{ company.phone or '-' }}
+                    </p>
+
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="list-card">
+            <p>Ei asiakasyrityksiä.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
